@@ -38,7 +38,7 @@ After Homebrew is installed, make sure all the packages are up to date by typing
 ### (Optional) Installing mySQL 
 If you don't want to install mySQL, you can use the default sqlite that Django provides and skip all these steps. See "Generate the settings file" section for more information.
 
-myRobogals is using a mySQL database. To be able to view the database in a meaningful way, download Sequel Pro from <https://sequelpro.com/> and add it to your applications folder.
+myRobogals is using a mySQL database. To be able to view the database in a meaningful way, download [Sequel Pro](https://sequelpro.com/) and add it to your applications folder.
 
  Next, you will need to install mySQL through Homebrew and follow the instructions post installation. 
 
