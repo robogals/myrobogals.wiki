@@ -138,6 +138,15 @@ You can log in with the username "admin" and password "test" to get started. Thi
 ## Troubleshooting
 We have compiled a list of common problems which you may encounter when setting up the development environment on myRobogals (probably what we've already encountered when setting up), however most of the errors can probably be found through a quick Google search
 
+### Database errors about a table/column not existing
+You may have modified a model (e.g. added or removed a field) and forgot to run makemigrations:
+
+    python manage.py makemigrations
+
+Makemigrations will create a python file describing the required database changes. This file should be committed to git, together with your other changes. Apply the database changes by running:
+
+    python manage.py migrate
+
 ### Insufficient Permissions in Folder
 Sometimes there might be permissions issue with the mySQL database. When trying to start up mySQL for the first time. To check if this is the case, change the directory to where mysql is installed.
 
