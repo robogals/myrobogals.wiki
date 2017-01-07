@@ -125,7 +125,7 @@ Load in the sample data
 
 The development server will now be running on http://127.0.0.1:8000/ - click there and you'll see your very own local copy of myRobogals.
 
-All the sample accounts have the password "test", so you can log in with the username "marita" and password "test" to get started.
+You can log in with the username "admin" and password "test" to get started. This account has admin privileges, so go ahead and create your own. All the other sample users have the password "abc123".
 
 **Now get coding, and contribute your changes back to us as a "Pull Request" on Github!**
 
