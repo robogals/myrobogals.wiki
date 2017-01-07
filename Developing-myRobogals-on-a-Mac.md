@@ -89,7 +89,7 @@ Activate the virtual environment (you'll need to activate the environment each t
 Now go to the cloned myRobogals directory and install the required dependencies listed under requirements.txt
 
     cd (myRobogals folder path)
-    pip install -r requirements.txt
+    pip install --upgrade -r requirements.txt
 
 ## Generate the Settings File
 
