@@ -35,6 +35,9 @@ After Homebrew is installed, make sure all the packages are up to date by typing
 
     brew update
 
+### (Optional) Installing mySQL 
+If you don't want to install mySQL, you can use the default sqlite that Django provides and skip all these steps. See "Generate the settings file" section for more information.
+
 myRobogals is using a mySQL database. To be able to view the database in a meaningful way, download Sequel Pro from <https://sequelpro.com/> and add it to your applications folder.
 
  Next, you will need to install mySQL through Homebrew and follow the instructions post installation. 
@@ -49,18 +52,17 @@ Secure your MySQL installation. The purpose of doing this is to set up your init
 
     mysql_secure_installation
 
-After setting up mySQL, you will need to import a sample database, which can be found in the repo. To import the database, type the following command in terminal. You will be prompted to enter your password.
-
-    mysql -u root -p myrobogals < myrobogals.sql
 
 Now go to Sequel Pro and under QUICK CONNECT click SOCKET and type the following:
 
 * Name: localhost
 * Username: root
 * Password: (what you entered for sql setup)
-* Database: myrobogals
+* Database: leave as blank
 
-Then click connect. After it's connected to the database, go to the top menu and navigate to User Accounts... Down in the bottom right, click the + symbol to create a new account. Make the username myrobogals and password to something. Then click on schema privileges and grant myrobogals user to have access to everything, then click apply. This user will be used by Django to access the myrobogals database.
+Then click connect. After it's connected you will need to create a database called myrobogals. In the top menu under Databases, Add Databases ... create a new database called myrobogals. 
+
+Next we will need to create a new useraccount. Under Databases again, go to User Accounts... Down in the bottom right, click the + symbol to create a new account. Make the username myrobogals and password to something. Then click on schema privileges and grant myrobogals user to have access to everything, then click apply. This user will be used by Django to access the myrobogals database.
 
 ## Setting up Python and Django
 Install Python 2.7.13 using Homebrew
@@ -90,11 +92,32 @@ Now go to the cloned myRobogals directory and install the required dependencies 
     cd (myRobogals folder path)
     pip install -r requirements.txt
 
-## Generate the settings file
+## Generate the Settings File
 
 In the "myrobogals" directory inside the "myrobogals" directory (yes you read that correctly), make a copy of the file "settings.py.sample" and rename it to "settings.py"
 
-Edit the file and fill in the path to your myRobogals directory at the top of the file. This is to ensure that everything gets the proper path references in your project
+Edit the file and fill in the path to your myRobogals directory at the top of the file. This is to ensure that everything gets the proper path references in your project.
+
+Find where DATABASES is defined and enter in your mySQL credentials to ensure that Django has access to the database. For those who want to use sqlite (or other databases), comment out the one for mySQL and uncomment the one for sqlite.
+
+## Generate a Sample Database
+Create database structure
+
+    python manage.py migrate
+
+Delete the timezone information, otherwise conflicts will occur when loading the sample data
+
+    python manage.py shell
+
+In the python shell command line enter the following: 
+
+    from myrobogals.rgmain.models import Timezone
+    Timezone.objects.all().delete()
+    quit()
+
+Load in the sample data
+
+    python manage.py loaddata sampledata
 
 ## Start the development server
 
