@@ -58,11 +58,11 @@ Now go to Sequel Pro and under QUICK CONNECT click SOCKET and type the following
 * Name: localhost
 * Username: root
 * Password: (what you entered for sql setup)
-* Database: leave as blank
+* Database: (leave as blank)
 
 Then click connect. After it's connected you will need to create a database called myrobogals. In the top menu under Databases, Add Databases ... create a new database called myrobogals. 
 
-Next we will need to create a new useraccount. Under Databases again, go to User Accounts... Down in the bottom right, click the + symbol to create a new account. Make the username myrobogals and password to something. Then click on schema privileges and grant myrobogals user to have access to everything, then click apply. This user will be used by Django to access the myrobogals database.
+Next we will need to create a new useraccount. Under Databases again, go to User Accounts... Down in the bottom right, click the + symbol to create a new account. Make the username myrobogals and password to something. Then click on schema privileges and grant myrobogals user to have all privileges on the myrobogals database, then click apply. This user will be used by Django to access the myrobogals database.
 
 ## Setting up Python and Django
 Install Python 2.7.13 using Homebrew
@@ -83,7 +83,7 @@ Create your new virtual environment in any directory you want as long as it's no
     cd
     virtualenv venv
 
-Run the virtual environment
+Activate the virtual environment (you'll need to activate the environment each time you are developing myRobogals)
 
     . venv/bin/activate
 
@@ -101,6 +101,7 @@ Edit the file and fill in the path to your myRobogals directory at the top of th
 Find where DATABASES is defined and enter in your mySQL credentials to ensure that Django has access to the database. For those who want to use sqlite (or other databases), comment out the one for mySQL and uncomment the one for sqlite.
 
 ## Generate a Sample Database
+
 Create database structure
 
     python manage.py migrate
