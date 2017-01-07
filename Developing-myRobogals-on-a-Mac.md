@@ -2,14 +2,14 @@ Here's how to install a local development copy of myRobogals on Mac OS X.
 
 This guide will be helpful for Linux users too - for the first part, instead install Django using instructions for your specific OS (Google is your friend), then the rest is the same for Linux as for Mac.
 
-## Install Python and Django
+## Pre-requisites
 
 We currently use Django 1.7.11 with Python 2.7.13. For maximum compatibility with what's running on the live server, it's recommended that you use these versions too. You will need these items to be installed on your machine in order to run myRobogals
 
 * Python
 * Django
-* mySQL
-* mysql-python
+* (Optional) mySQL
+* (Optional) mysql-python
 * pytz
 * tinymce
 * (Optional) Sequel Pro
@@ -36,7 +36,7 @@ After Homebrew is installed, make sure all the packages are up to date by typing
     brew update
 
 ### (Optional) Installing mySQL 
-If you don't want to install mySQL, you can use the default sqlite that Django provides and skip all these steps. See "Generate the settings file" section for more information.
+If you don't want to install mySQL, you can use the default SQLite that Django provides and skip all these steps. See "Generate the settings file" section for more information.
 
 myRobogals is using a mySQL database. To be able to view the database in a meaningful way, download [Sequel Pro](https://sequelpro.com/) and add it to your applications folder.
 
@@ -51,7 +51,6 @@ Start the mySQL service after installation
 Secure your MySQL installation. The purpose of doing this is to set up your initial development environment. Follow the prompts to complete installation. If unsure, the suggested responses are **yes** to all including setting up a password.
 
     mysql_secure_installation
-
 
 Now go to Sequel Pro and under QUICK CONNECT click SOCKET and type the following:
 
@@ -129,6 +128,12 @@ The development server will now be running on http://127.0.0.1:8000/ - click the
 You can log in with the username "admin" and password "test" to get started. This account has admin privileges, so go ahead and create your own. All the other sample users have the password "abc123".
 
 **Now get coding, and contribute your changes back to us as a "Pull Request" on Github!**
+
+## Things to remember for EACH coding session
+
+1. Activate your myRobogals virtual environment (see above)
+2. [[Update your fork from the original repo]] to ensure you are working off the latest code
+3. Run 'python manage.py migrate' to ensure your local database structure is up to date
 
 ## Troubleshooting
 We have compiled a list of common problems which you may encounter when setting up the development environment on myRobogals (probably what we've already encountered when setting up), however most of the errors can probably be found through a quick Google search
