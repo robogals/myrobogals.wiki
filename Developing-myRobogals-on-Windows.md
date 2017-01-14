@@ -31,16 +31,19 @@ Next, you will need to instajll mySQL. Go to the [mySQL downloads](http://dev.my
 Open the MSI file choose the Developer Default to install. You can skip the prerequisites/dependencies because we won't be needing them. Finish the installation process to configure the product. In the Configuration Menu, select the following
 
 > Config Type: Development Machine
+
 > Connectivity: Tick - TCP/IP and Tick - Shared Memory. Leave the settings on default
 
 Click next
 
 > MySQL Root Password: (choose an appropriate password and retype it in the next box)
+
 > Add user: myrobogals/myrobogals, role as DB admin **This will be used to configure Django**
 
 Click next
 
 > Tick - Configure MySQL Server as a Windows Service
+
 > Tick/Untick - Start the MySQL Server at System Startup
 
 This is dependent on whether or not you want to have MySQL running in the background when you start your computer. In most cases it's not nessassary, so we can just untick the checkbox for now.
@@ -127,7 +130,9 @@ You can log in with the username "admin" and password "test" to get started. Thi
 1. Activate your myRobogals virtual environment (see above)
 2. [[Update your fork from the original repo]] to ensure you are working off the latest code
 3. Install/upgrade required Python packages using 'pip install --upgrade -r requirements.txt'
-4. Run 'python manage.py migrate' to ensure your local database structure is up to date
+4. Ensure that mySQL has started on your local machine. Otherwise Django will throw an error.
+5. Run 'python manage.py migrate' to ensure your local database structure is up to date
+
 
 ## Troubleshooting
 Error information will be listed here once reported. If found, please report them to Sing (firew0rks) or the wiki directly!
