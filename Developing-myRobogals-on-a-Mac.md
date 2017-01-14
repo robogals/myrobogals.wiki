@@ -134,7 +134,8 @@ You can log in with the username "admin" and password "test" to get started. Thi
 1. Activate your myRobogals virtual environment (see above)
 2. [[Update your fork from the original repo]] to ensure you are working off the latest code
 3. Install/upgrade required Python packages using 'pip install --upgrade -r requirements.txt'
-4. Run 'python manage.py migrate' to ensure your local database structure is up to date
+4. Ensure that mySQL has started on your local machine. Otherwise Django will throw an error.
+5. Run 'python manage.py migrate' to ensure your local database structure is up to date
 
 ## Troubleshooting
 We have compiled a list of common problems which you may encounter when setting up the development environment on myRobogals (probably what we've already encountered when setting up), however most of the errors can probably be found through a quick Google search
