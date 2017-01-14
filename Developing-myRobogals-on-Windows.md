@@ -21,8 +21,45 @@ Fork the myRobogals repository from Github to create your own copy of it, then c
 
 [myRobogals repo](https://github.com/robogals/myrobogals/)
 
-## Installing Prerequisites
+## (Optional) Installing mySQL
+If you don't want to install mySQL, you can use the default SQLite that Django provides and skip all these steps. See "Generate the settings file" section for more information.
 
+myRobogals is using a mySQL database. To be able to view the database in a meaningful way, download [HeidiSQL](http://www.heidisql.com/) and install it.
+
+Next, you will need to instajll mySQL. Go to the [mySQL downloads](http://dev.mysql.com/downloads/installer/) website and download the latest version of the mySQL MSI Installer. You can either choose to install it through the web (smaller MSI file, will download the mySQL products you choose to install) or just download it directly (bigger MSI file).
+
+Open the MSI file choose the Developer Default to install. You can skip the prerequisites/dependencies because we won't be needing them. Finish the installation process to configure the product. In the Configuration Menu, select the following
+
+> Config Type: Development Machine
+> Connectivity: Tick - TCP/IP and Tick - Shared Memory. Leave the settings on default
+
+Click next
+
+> MySQL Root Password: (choose an appropriate password and retype it in the next box)
+> Add user: myrobogals/myrobogals, role as DB admin **This will be used to configure Django**
+
+Click next
+
+> Tick - Configure MySQL Server as a Windows Service
+> Tick/Untick - Start the MySQL Server at System Startup
+
+This is dependent on whether or not you want to have MySQL running in the background when you start your computer. In most cases it's not nessassary, so we can just untick the checkbox for now.
+
+Click next. Skip over plugins. Click Execute.
+
+Finally, click next then execute to connect to server and apply server configurations. Follow the prompts to complete installation. Open up MySQL Workbench to confirm that the server is running by clicking Server Status.
+
+Use the mySQL [documentation](http://dev.mysql.com/doc/refman/5.7/en/windows-installation.html) for windows as a reference which provides additional installation information or troubleshooting guide if you get stuck.
+
+If the installation was successful, open HeidiSQL and connect to the mySQL server by selecting the following:
+
+* Network type: MySQL (TCP/IP)
+* Hostname / IP: 127.0.0.1
+* User: root
+* Password: (what you've chosen above)
+* Port: 3306
+
+Then click open. After it's conencted, you will need to create a database. Right click on the side column and go to create new... database called myrobogals. Make sure Unnamed is selected, or top tree view otherwise it won't let you.
 
 ## Setting up Python and Django
 Install the latest version of Python 2 off the [official Python website](https://www.python.org/downloads/). At the current time of writing, it is v2.7.13, and is what the production site is running off. When downloaded, double click on the installer and accept the default install path `C:\Python27` to simplify the installation process.
@@ -94,3 +131,6 @@ You can log in with the username "admin" and password "test" to get started. Thi
 
 ## Troubleshooting
 Error information will be listed here once reported. If found, please report them to Sing (firew0rks) or the wiki directly!
+
+## References
+https://docs.djangoproject.com/en/1.10/howto/windows/
