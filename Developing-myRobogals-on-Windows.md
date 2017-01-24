@@ -137,5 +137,14 @@ You can log in with the username "admin" and password "test" to get started. Thi
 ## Troubleshooting
 Error information will be listed here once reported. If found, please report them to Sing (firew0rks) or the wiki directly!
 
+### Unable to Install mySQL-Python
+Make sure you have VC++ Compiler package for Python 2.7 installed. This can be found [here](https://www.microsoft.com/en-us/download/confirmation.aspx?id=44266).
+Sometimes depending on the version of mySQL you've installed (64-bit vs 32-bit) it could be missing some bin and lib files. The following error is seen in Command Prompt: “Cannot open include file: 'config-win.h': No such file or directory”. To fix this, make sure you download & install only the 32 bits version of MySQL Connector C 6.0.2 (apparently newer versions don't work). Link and stackoverflow solution can be found in references
+
+#### Solution Reference
+https://dev.mysql.com/downloads/connector/c/6.0.html#downloads
+
+http://stackoverflow.com/questions/1972259/cannot-open-include-file-config-win-h-no-such-file-or-directory-while-inst
+
 ## References
 https://docs.djangoproject.com/en/1.10/howto/windows/
