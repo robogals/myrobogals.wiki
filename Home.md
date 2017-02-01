@@ -4,5 +4,8 @@ If you'd like to contribute to developing myRobogals, setup instructions to get 
 * [Developing myRobogals on a Mac](wiki/Developing-myRobogals-on-a-Mac)
 * [Developing myRobogals on Windows](wiki/Developing-myRobogals-on-Windows)
 
+Current issues can be found here:
+* https://robogals.myjetbrains.com/youtrack/issues
+
 General tips
 * [Update your fork from the original repo](wiki/Update-your-fork-from-the-original-repo)
